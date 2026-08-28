@@ -3,10 +3,17 @@ require_relative "lib/mission_control/jobs/version"
 Gem::Specification.new do |spec|
   spec.name = "solid_job_monitor"
   spec.version = MissionControl::Jobs::VERSION
-  spec.authors = [ "Jorge Manrubia" ]
-  spec.email = [ "jorge@hey.com" ]
-  spec.summary = "Fork of Mission Control Jobs with progress reporting and cooperative stop"
+  spec.authors = [ "Mohammad Forouzani" ]
+  spec.email = [ "m@forouzani.com" ]
+  spec.summary = "Track the progress of Solid Queue jobs and stop them if you need to."
   spec.license = "MIT"
+  spec.homepage = "https://github.com/mamady/solid_job_monitor"
+  spec.required_ruby_version = ">= 3.2"
+  spec.metadata = {
+    "homepage_uri"        => spec.homepage,
+    "source_code_uri"     => "https://github.com/mamady/solid_job_monitor",
+    "changelog_uri"       => "https://github.com/mamady/solid_job_monitor/releases"
+  }
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
     Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"]
