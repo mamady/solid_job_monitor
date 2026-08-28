@@ -1,10 +1,12 @@
 # Solid Job Monitor - an enhancement of Mission Control Jobs
 
-Track the progress of jobs and stop jobs. Solid Job Monitor is designed to work with Rails and [Solid Queue](https://github.com/rails/solid_queue).
+See the progress of any Solid Queue Job. Stop it if you need to.
 
-This is a fork and enhancement of [Mission Control — Jobs](https://github.com/rails/mission_control-jobs). It keeps the same `MissionControl::Jobs` engine and dashboard. Jobs that never report progress keep working unchanged.
+![In Progress jobs dashboard](docs/in-progress-jobs.png)
 
-This README covers **only** what this fork adds: job progress reporting and cooperative stop. For queues, retries, discards, authentication, adapters, and the console API, see [the upstream README](https://github.com/rails/mission_control-jobs).
+Solid Job Monitor is designed to work with Rails and [Solid Queue](https://github.com/rails/solid_queue).
+
+This is a fork and enhancement of [Mission Control — Jobs](https://github.com/rails/mission_control-jobs). It keeps the same `MissionControl::Jobs` engine and dashboard. Jobs that never report progress keep working unchanged - so it maintains backwards compatibility with `Mission Control — Jobs`.
 
 ## Install
 
