@@ -1,23 +1,12 @@
 require_relative "lib/mission_control/jobs/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "mission_control-jobs"
+  spec.name = "solid_job_monitor"
   spec.version = MissionControl::Jobs::VERSION
   spec.authors = [ "Jorge Manrubia" ]
   spec.email = [ "jorge@hey.com" ]
-  spec.homepage = "https://github.com/rails/mission_control-jobs"
-  spec.summary = "Operational controls for Active Job"
+  spec.summary = "Fork of Mission Control Jobs with progress reporting and cooperative stop"
   spec.license = "MIT"
-
-  spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "https://github.com/rails/mission_control-jobs"
-
-  spec.post_install_message = <<~MESSAGE
-    Upgrading to Mission Control – Jobs 1.0.0? HTTP Basic authentication has been added by default, and it needs
-    to be configured or disabled before you can access the dashboard.
-    --> Check https://github.com/rails/mission_control-jobs?tab=readme-ov-file#authentication
-    for more details and instructions.
-  MESSAGE
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
     Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"]

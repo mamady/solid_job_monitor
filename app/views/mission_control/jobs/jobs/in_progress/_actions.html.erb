@@ -1,0 +1,6 @@
+<% if job_progress_enabled? %>
+  <div class="buttons is-right">
+    <%= button_to "Stop", application_job_stop_path(@application, job.job_id, params: jobs_filter_param), class: "button is-danger is-light mr-0",
+      form: { data: { turbo_confirm: "This requests the job to stop. It will stop the next time it reports progress or calls check_stopped!. Jobs that never do that will keep running. Are you sure?" } } %>
+  </div>
+<% end %>

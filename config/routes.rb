@@ -10,6 +10,8 @@ MissionControl::Jobs::Engine.routes.draw do
       resource :retry, only: :create
       resource :discard, only: :create
       resource :dispatch, only: :create
+      resource :stop, only: :create
+      resource :progress, only: :show
 
       collection do
         resource :bulk_retries, only: :create

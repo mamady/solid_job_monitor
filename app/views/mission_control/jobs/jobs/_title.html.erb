@@ -14,6 +14,9 @@
       <% if job.scheduled? %>
         <%= render "mission_control/jobs/jobs/scheduled/actions", job: job %>
       <% end %>
+      <% if job.in_progress? %>
+        <%= render "mission_control/jobs/jobs/in_progress/actions", job: job %>
+      <% end %>
     </div>
   </div>
 </h1>

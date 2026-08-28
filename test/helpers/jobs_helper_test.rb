@@ -67,6 +67,10 @@ class MissionControl::Jobs::JobsHelperTest < ActionView::TestCase
       JobWithMultipleTypeArguments, [ @datetime, @post, ApplicationJob, 1, 2, 3, [ 1, 2, 3 ], { nested: :here } ]
   end
 
+  test "in-progress column headers include Progress" do
+    assert_equal [ "Queue", "Run by", "Running for", "Progress", "" ], attribute_names_for_job_status(:in_progress)
+  end
+
   private
     def assert_rendered_as(result, job_class, *arguments)
       job = enqueue_job job_class, *arguments

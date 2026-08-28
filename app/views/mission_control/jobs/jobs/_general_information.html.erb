@@ -73,5 +73,13 @@
       </td>
     </tr>
   <% end %>
+  <% if job.in_progress? || progress_for(job) %>
+    <tr>
+      <th>Progress</th>
+      <td>
+        <%= render "mission_control/jobs/jobs/progress_bar", progress: progress_for(job), job: job %>
+      </td>
+    </tr>
+  <% end %>
   </tbody>
 </table>

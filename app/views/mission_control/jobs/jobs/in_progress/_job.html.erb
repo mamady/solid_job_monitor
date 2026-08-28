@@ -7,3 +7,7 @@
   <% end %>
 </td>
 <td><div class="has-text-grey"><%= job.started_at ? time_distance_in_words_with_title(job.started_at) : "(Finished)" %></div></td>
+<td><%= render "mission_control/jobs/jobs/progress_bar", progress: progress_for(job), job: job %></td>
+<td class="pr-0">
+  <%= render "mission_control/jobs/jobs/in_progress/actions", job: job %>
+</td>

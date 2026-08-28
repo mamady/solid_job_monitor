@@ -47,9 +47,15 @@ class ActiveSupport::TestCase
     def delete_adapters_data
       delete_resque_data
       delete_solid_queue_data
+      delete_progress_data
     end
 
     alias delete_all_jobs delete_adapters_data
+
+    def delete_progress_data
+      MissionControl::Jobs::Progress::Store.reset!
+      MissionControl::Jobs::JobProgress.delete_all if MissionControl::Jobs::Progress.available?
+    end
 
     def delete_resque_data
       redis = root_resque_redis

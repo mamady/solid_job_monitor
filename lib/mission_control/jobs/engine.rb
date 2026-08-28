@@ -44,7 +44,16 @@ module MissionControl
           include ActiveJob::Querying
           include ActiveJob::Executing
           include ActiveJob::Failed
+          include ActiveJob::ProgressReporting
           ActiveJob.extend ActiveJob::Querying::Root
+        end
+      end
+
+      initializer "mission_control-jobs.append_migrations" do |app|
+        next if app.root.to_s.start_with?(root.to_s)
+
+        config.paths["db/migrate"].expanded.each do |expanded_path|
+          app.config.paths["db/migrate"] << expanded_path
         end
       end
 

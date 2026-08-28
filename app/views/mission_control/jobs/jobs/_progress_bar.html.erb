@@ -1,0 +1,16 @@
+<% progress = local_assigns[:progress]
+   job_id = local_assigns[:job]&.job_id || local_assigns[:job_id] %>
+<% if progress %>
+  <div class="job-progress-wrap is-flex is-align-items-center"
+       data-controller="progress"
+       data-progress-url-value="<%= application_job_progress_path(@application, job_id) %>"
+       data-progress-percent-value="<%= progress.percent.to_i %>">
+    <div class="job-progress">
+      <div class="job-progress-bar" data-progress-target="bar"></div>
+      <span class="job-progress-label" data-progress-target="label"><%= progress.percent.to_i %>%</span>
+    </div>
+    <div class="is-warning tag ml-2<%= " is-hidden" unless progress.stop_requested? %>" data-progress-target="stopping">Stopping…</div>
+  </div>
+<% else %>
+  —
+<% end %>

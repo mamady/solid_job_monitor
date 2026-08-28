@@ -19,7 +19,7 @@ table.jobs {
         width: 35%;
     }
     &.in_progress th.job-header {
-        width: 50%;
+        width: 35%;
     }
     &.blocked th.job-header {
         width: 45%;
@@ -33,4 +33,36 @@ table.jobs {
     &.workers th.job-header {
         width: 40%;
     }
+}
+
+.job-progress-wrap {
+    min-width: 7rem;
+}
+
+.job-progress {
+    position: relative;
+    flex: 1;
+    height: 1.25rem;
+    min-width: 6rem;
+    background: #ededed;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.job-progress-bar {
+    width: 0;
+    height: 100%;
+    background: #00d1b2;
+    transition: width 0.3s ease;
+}
+
+.job-progress-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #363636;
 }

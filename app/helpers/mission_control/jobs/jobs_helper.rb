@@ -29,7 +29,7 @@ module MissionControl::Jobs::JobsHelper
     when "blocked"     then [ "Queue", "Blocked by", "" ]
     when "finished"    then [ "Queue", "Finished" ]
     when "scheduled"   then [ "Queue", "Scheduled", "" ]
-    when "in_progress" then [ "Queue", "Run by", "Running for" ]
+    when "in_progress" then [ "Queue", "Run by", "Running for", "Progress", "" ]
     else               []
     end
   end
@@ -40,6 +40,14 @@ module MissionControl::Jobs::JobsHelper
 
   def blocked_job_expiration(job)
     "Expires #{bidirectional_time_distance_in_words_with_title(job.blocked_until)}".html_safe if job.blocked_until
+  end
+
+  def job_progress_enabled?
+    MissionControl::Jobs::Progress.available?
+  end
+
+  def progress_for(job)
+    @progress_by_job_id&.[](job.job_id) || @progress
   end
 
   private
