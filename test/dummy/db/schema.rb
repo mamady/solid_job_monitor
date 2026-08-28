@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_08_28_120000) do
+ActiveRecord::Schema[7.2].define(version: 2026_08_28_105144) do
   create_table "mission_control_job_progresses", force: :cascade do |t|
     t.string "job_id", null: false
     t.integer "current", default: 0, null: false
